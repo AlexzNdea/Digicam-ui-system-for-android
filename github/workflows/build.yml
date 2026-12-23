@@ -1,0 +1,24 @@
+name: Build tweak
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: brew install ldid dpkg make
+      - name: Install Theos and SDKs
+        run: |
+          git clone --recursive https://github.com/theos/theos.git $HOME/theos
+          git clone --depth=1 https://github.com/theos/sdks.git /tmp/sdks
+          mv /tmp/sdks/*.sdk $HOME/theos/sdks/
+      - name: Build
+        run: |
+          export THEOS=$HOME/theos
+          gmake package FINALPACKAGE=1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tweak-deb
+          path: packages/*.deb
