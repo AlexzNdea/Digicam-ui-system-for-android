@@ -1,0 +1,9 @@
+Package: com.yourname.applibrary12
+Name: AppLibrary12
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: App Library for iOS 12
+Maintainer: yourname
+Author: yourname
+Section: Tweaks
+Depends: mobilesubstrate
